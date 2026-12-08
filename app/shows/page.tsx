@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import LikeButton from "./LikeButton";
 
 type Show = { id: number; name: string; image: { medium: string } | null };
 
@@ -32,28 +33,31 @@ async function ShowsList() {
   const shows: Show[] = await res.json();
 
   return (
-    <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
-      {shows.map((show) => (
-        <li key={show.id}>
-          <Link
-            href={`/shows/${show.id}`}
-            className="flex h-full flex-col overflow-hidden rounded-2xl border border-solid border-black/[.08] bg-white transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:bg-black dark:hover:bg-[#1a1a1a]"
-          >
-            {show.image ? (
-              <img
-                src={show.image.medium}
-                alt=""
-                className="aspect-[2/3] w-full object-cover"
-              />
-            ) : (
-              <div className="aspect-[2/3] w-full bg-zinc-100 dark:bg-zinc-900" />
-            )}
-            <span className="px-3 py-3 text-sm font-medium text-zinc-950 dark:text-zinc-50">
-              {show.name}
-            </span>
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <>
+    <LikeButton />
+      <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
+        {shows.map((show) => (
+          <li key={show.id}>
+            <Link
+              href={`/shows/${show.id}`}
+              className="flex h-full flex-col overflow-hidden rounded-2xl border border-solid border-black/[.08] bg-white transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:bg-black dark:hover:bg-[#1a1a1a]"
+            >
+              {show.image ? (
+                <img
+                  src={show.image.medium}
+                  alt=""
+                  className="aspect-[2/3] w-full object-cover"
+                />
+              ) : (
+                <div className="aspect-[2/3] w-full bg-zinc-100 dark:bg-zinc-900" />
+              )}
+              <span className="px-3 py-3 text-sm font-medium text-zinc-950 dark:text-zinc-50">
+                {show.name}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
