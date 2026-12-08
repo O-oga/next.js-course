@@ -1,8 +1,17 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import LikeButton from "./LikeButton";
+import { watchlist } from "./watchlist-store";
+import { revalidatePath } from "next/cache";
 
 type Show = { id: number; name: string; image: { medium: string } | null };
+
+export const addToWatchlist = async (showName: string) => {
+  "use server";
+  watchlist.push(showName);
+  console.log(watchlist);
+  revalidatePath("/shows");
+};
 
 export default function ShowsPage() {
   return (
@@ -14,6 +23,7 @@ export default function ShowsPage() {
         <p className="mt-2 max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
           Pick a show to see genres, premiere date, and rating.
         </p>
+        <LikeButton />
         <Suspense
           fallback={
             <p className="mt-8 text-lg leading-8 text-zinc-600 dark:text-zinc-400">
@@ -32,32 +42,32 @@ async function ShowsList() {
   const res = await fetch("https://api.tvmaze.com/shows?page=0");
   const shows: Show[] = await res.json();
 
-  return (
-    <>
-    <LikeButton />
-      <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
-        {shows.map((show) => (
-          <li key={show.id}>
-            <Link
-              href={`/shows/${show.id}`}
-              className="flex h-full flex-col overflow-hidden rounded-2xl border border-solid border-black/[.08] bg-white transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:bg-black dark:hover:bg-[#1a1a1a]"
-            >
-              {show.image ? (
-                <img
-                  src={show.image.medium}
-                  alt=""
-                  className="aspect-[2/3] w-full object-cover"
-                />
-              ) : (
-                <div className="aspect-[2/3] w-full bg-zinc-100 dark:bg-zinc-900" />
-              )}
-              <span className="px-3 py-3 text-sm font-medium text-zinc-950 dark:text-zinc-50">
-                {show.name}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </>
+  return (    
+    <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
+      {shows.slice(0, 24).map((show) => (
+        <li key={show.id} className="flex flex-col rounded-2xl border border-solid border-black/[.08] overflow-hidden">
+          <Link
+            href={`/shows/${show.id}`}
+            className="flex h-full flex-col overflow-hidden  bg-white transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:bg-black dark:hover:bg-[#1a1a1a]"
+          >
+            {show.image ? (
+              <img
+                src={show.image.medium}
+                alt=""
+                className="aspect-[2/3] w-full object-cover"
+              />
+            ) : (
+              <div className="aspect-[2/3] w-full bg-zinc-100 dark:bg-zinc-900" />
+            )}
+            <span className="px-3 py-3 text-sm font-medium text-zinc-950 dark:text-zinc-50">
+              {show.name}
+            </span>
+          </Link>
+            <form action={addToWatchlist.bind(null, show.name)}>
+              <button type="submit" className="w-full bg-gray-700 text-white p-2 hover:bg-gray-800 duration-300">Add to Watchlist</button>
+            </form>
+        </li>
+      ))}
+    </ul>  
   );
 }
