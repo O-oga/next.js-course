@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import LikeButton from "./LikeButton";
 import { watchlist } from "./watchlist-store";
 import { revalidatePath } from "next/cache";
 
@@ -23,7 +22,6 @@ export default function ShowsPage() {
         <p className="mt-2 max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
           Pick a show to see genres, premiere date, and rating.
         </p>
-        <LikeButton />
         <Suspense
           fallback={
             <p className="mt-8 text-lg leading-8 text-zinc-600 dark:text-zinc-400">

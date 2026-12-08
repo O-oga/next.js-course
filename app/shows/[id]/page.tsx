@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import LikeButton from "../LikeButton";
+
 
 type Show = {
   id: number;
@@ -73,8 +75,11 @@ async function ShowDetail({
         <h1 className="text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
           {show.name}
         </h1>
-        <p className="font-mono text-sm text-zinc-500 dark:text-zinc-400">
-          #{show.id}
+        <p className="font-mono text-sm text-zinc-500 dark:text-zinc-400 flex items-center gap-5">
+          <span>
+          #{show.id}  
+          </span>
+          <LikeButton />
         </p>
         <p className="text-lg leading-8 text-zinc-600 dark:text-zinc-400">
           {show.genres.join(", ") || "—"}
