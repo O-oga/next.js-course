@@ -1,4 +1,10 @@
 import { watchlist } from "../watchlist-store";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Watchlist",
+  description: "Your watchlist of TV shows",
+};
 
 export default function WatchlistPage() {
   return (

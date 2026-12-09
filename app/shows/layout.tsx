@@ -1,5 +1,11 @@
 import NavLink from "../NavLInk";
 import Search from "./Search";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "TV Shows",
+  description: "Search for your favorite TV shows",
+};
 
 export default function ShowsLayout({ children }: { children: React.ReactNode }) {
   return (

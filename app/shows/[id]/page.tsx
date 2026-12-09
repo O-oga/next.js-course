@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import LikeButton from "../LikeButton";
+import { Metadata } from "next";
 
 
 type Show = {
@@ -11,6 +12,19 @@ type Show = {
   rating: { average: number | null };
   image: { medium: string } | null;
 };
+
+export const metadata: Metadata = {
+  title: "TV Show",
+  description: "View details of a TV show",
+};
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  return {
+    title: `TV Show ${id}`,
+    description: `View details of TV show ${id}`,
+  };
+}
 
 export default function ShowDetailPage({
   params,
