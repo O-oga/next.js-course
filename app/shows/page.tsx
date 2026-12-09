@@ -12,7 +12,12 @@ export const addToWatchlist = async (showName: string) => {
   revalidatePath("/shows");
 };
 
-export default function ShowsPage() {
+export default async function ShowsPage(
+  { searchParams }: { searchParams: Promise<{ q: string }> }
+) {
+
+  const q = (await searchParams).q;
+
   return (
     <div className="flex flex-1 flex-col bg-zinc-50 font-sans dark:bg-black">
       <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-10">
@@ -29,16 +34,25 @@ export default function ShowsPage() {
             </p>
           }
         >
-          <ShowsList />
+          <ShowsList q={q ?? ""} />
         </Suspense>
       </main>
     </div>
   );
 }
 
-async function ShowsList() {
-  const res = await fetch("https://api.tvmaze.com/shows?page=0");
-  const shows: Show[] = await res.json();
+async function ShowsList({ q }: { q: string }) {
+
+  let shows: Show[] = [];
+  if (q) {
+    const res = await fetch(`https://api.tvmaze.com/search/shows?q=${q}`);
+    const data: { show: Show }[] = await res.json();
+    shows = data.map((row) => row.show);
+  }
+  else {
+    const res = await fetch("https://api.tvmaze.com/shows?page=0");
+    shows = ((await res.json()) as Show[]).slice(0, 24);
+  }
 
   return (    
     <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
