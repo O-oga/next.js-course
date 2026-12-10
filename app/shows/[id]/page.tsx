@@ -13,16 +13,20 @@ type Show = {
   image: { medium: string } | null;
 };
 
-export const metadata: Metadata = {
-  title: "TV Show",
-  description: "View details of a TV show",
-};
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  const res = await fetch(`https://api.tvmaze.com/shows/${id}`)
+  if (!res.ok) {
+    return {
+      title: "TV Show not found",
+      description: "The TV show you are looking for does not exist",
+    };
+  }
+  const show: Show = await res.json();
   return {
-    title: `TV Show ${id}`,
-    description: `View details of TV show ${id}`,
+    title: `${show.name}`,
+    description: `View details of TV show ${show.name}`,
   };
 }
 
