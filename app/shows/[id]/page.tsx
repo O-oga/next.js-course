@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import LikeButton from "../LikeButton";
-import { Metadata } from "next";
+import ShowNotFound from "./error";
 
 
 type Show = {
@@ -58,16 +58,6 @@ export default function ShowDetailPage({
   );
 }
 
-function FilmNotFound({ id }: { id: string }) {
-  return (
-    <div className="flex flex-1 flex-col bg-zinc-50 font-sans dark:bg-black">
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-6 py-10">
-        <p className="text-lg leading-8 text-zinc-600 dark:text-zinc-400">Error loading show {id}</p>
-      </main>
-    </div>
-  );
-}
-
 async function ShowDetail({
   params,
 }: {
@@ -76,7 +66,7 @@ async function ShowDetail({
   const { id } = await params;
   const res = await fetch(`https://api.tvmaze.com/shows/${id}`)
   if (!res.ok) {
-    return <FilmNotFound id={id} />;
+    throw new Error( `id ${id} not found`);
   }
   const show: Show = await res.json();
 
