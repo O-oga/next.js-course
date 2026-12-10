@@ -14,9 +14,7 @@ export const addToWatchlist = async (showName: string) => {
 
 export default async function ShowsPage(
   { searchParams }: { searchParams: Promise<{ q: string }> }
-) {
-
-  const q = (await searchParams).q;
+) { 
 
   return (
     <div className="flex flex-1 flex-col bg-zinc-50 font-sans dark:bg-black">
@@ -34,14 +32,16 @@ export default async function ShowsPage(
             </p>
           }
         >
-          <ShowsList q={q ?? ""} />
+          <ShowsList searchParams={searchParams} />
         </Suspense>
       </main>
     </div>
   );
 }
 
-async function ShowsList({ q }: { q: string }) {
+async function ShowsList({ searchParams }: { searchParams: Promise<{ q: string }> }) {
+
+  const q = (await searchParams).q;
 
   let shows: Show[] = [];
   if (q) {

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import NavLink from "../NavLInk";
 import Search from "./Search";
 import { Metadata } from "next";
@@ -11,11 +12,13 @@ export default function ShowsLayout({ children }: { children: React.ReactNode })
   return (
     <section >
       <div className="flex flex-row justify-between items-center w-full">
-        <nav className="flex gap-4 mb-4 text-lg font-bold justify-start mt-4 ml-10 duration-300 w-fit">
-          <NavLink href="/shows">All</NavLink>
-          <NavLink href="/shows/watchlist">Watchlist</NavLink>
-        </nav>
-        <Search />
+        <Suspense>
+          <nav className="flex gap-4 mb-4 text-lg font-bold justify-start mt-4 ml-10 duration-300 w-fit">
+            <NavLink href="/shows">All</NavLink>
+            <NavLink href="/shows/watchlist">Watchlist</NavLink>
+          </nav>
+          <Search />
+        </Suspense>
       </div>
       {children}
     </section>

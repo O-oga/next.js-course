@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import NavLink from "./NavLInk";
 import "./globals.css";
 import RandomButton from "./RandomButton";
+import { Suspense } from "react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,12 +29,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col font-sans">
         <header className="border-b border-black/[.08] bg-white dark:border-white/[.145] dark:bg-black">
           <div className="mx-auto flex start h-14 w-full max-w-5xl items-center px-6 gap-4">
-            <NavLink
-              href="/shows"
-            >
-              📺 My TV Explorer
-            </NavLink>
-            <RandomButton />
+            <Suspense>
+              <NavLink
+                href="/shows"
+              >
+                📺 My TV Explorer
+              </NavLink>
+              <RandomButton />
+            </Suspense>
           </div>
         </header>
         {children}
