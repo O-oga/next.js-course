@@ -8,7 +8,14 @@ export const metadata: Metadata = {
   description: "Search for your favorite TV shows",
 };
 
-export default function ShowsLayout({ children }: { children: React.ReactNode }) {
+export default function ShowsLayout({ 
+  children,
+  modal,
+}: { 
+  children: React.ReactNode, 
+  modal: React.ReactNode 
+}) {
+
   return (
     <section >
       <div className="flex flex-row justify-between items-center w-full">
@@ -21,6 +28,7 @@ export default function ShowsLayout({ children }: { children: React.ReactNode })
         </Suspense>
       </div>
       {children}
+      {modal}
     </section>
   );
 }
