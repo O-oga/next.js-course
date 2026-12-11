@@ -1,5 +1,6 @@
 import Modal from "@/app/shows/Modal";
 import { Suspense } from "react";
+import { watchlist } from "@/app/shows/watchlist-store";
 
 export default async function ShowModal({
   params,
@@ -26,6 +27,9 @@ export default async function ShowModal({
 
 async function ShowDetail({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
+    if(id === "watchlist") {
+        return <OpenWatchlistModal params={params} />
+    }
     const res = await fetch(`https://api.tvmaze.com/shows/${id}`);
     const show = await res.json();
     console.log(show);
@@ -44,4 +48,23 @@ async function ShowDetail({ params }: { params: Promise<{ id: string }> }) {
       )}
     </div>
   );
+}
+
+async function OpenWatchlistModal({ params }: { params: Promise<{ id: string }> }) {
+    return <div>
+        {watchlist.length ? (
+            watchlist.map((show: string) => (
+              <li
+                key={show}
+                className="rounded-2xl border border-solid border-black/[.08] bg-white px-3 py-3 text-sm font-medium text-zinc-950 dark:border-white/[.145] dark:bg-black dark:text-zinc-50"
+              >
+                {show}
+              </li>
+            ))
+          ) : (
+            <li className="text-lg leading-8 text-zinc-600 dark:text-zinc-400">
+              No shows in watchlist
+            </li>
+          )}
+    </div>;
 }
