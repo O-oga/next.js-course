@@ -1,14 +1,13 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { watchlist } from "./watchlist-store";
+import { addToWatchlist } from "./watchlist-store";
 import { revalidatePath } from "next/cache";
 
 type Show = { id: number; name: string; image: { medium: string } | null };
 
-export const addToWatchlist = async (showName: string) => {
+export const addToWatchlistHandler = async (showName: string) => {
   "use server";
-  watchlist.push(showName);
-  console.log(watchlist);
+  await addToWatchlist(showName);
   revalidatePath("/shows");
 };
 
@@ -75,7 +74,7 @@ async function ShowsList({ searchParams }: { searchParams: Promise<{ q: string }
               {show.name}
             </span>
           </Link>
-            <form action={addToWatchlist.bind(null, show.name)}>
+            <form action={addToWatchlistHandler.bind(null, show.name)}>
               <button type="submit" className="w-full bg-gray-700 text-white p-2 hover:bg-gray-800 duration-300">Add to Watchlist</button>
             </form>
         </li>

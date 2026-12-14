@@ -1,6 +1,6 @@
 import Modal from "@/app/shows/Modal";
 import { Suspense } from "react";
-import { watchlist } from "@/app/shows/watchlist-store";
+import { getWatchlist } from "@/app/shows/watchlist-store";
 
 export default async function ShowModal({
   params,
@@ -51,6 +51,8 @@ async function ShowDetail({ params }: { params: Promise<{ id: string }> }) {
 }
 
 async function OpenWatchlistModal({ params }: { params: Promise<{ id: string }> }) {
+  const watchlist = await getWatchlist();
+
     return <div>
         {watchlist.length ? (
             watchlist.map((show: string) => (
