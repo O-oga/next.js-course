@@ -15,7 +15,7 @@ async function requireUserId() {
 export const getWatchlist = async () => {
   const userId = await requireUserId();
   const rows = await sql`SELECT name FROM watchlist WHERE user_id = ${userId}::uuid ORDER BY id`;
-  return rows.map((row: { name: string }) => row.name);
+  return rows.map((row) => row.name as string);
 };
 
 export const addToWatchlist = async (name: string) => {
