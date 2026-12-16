@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { addToWatchlist } from "./watchlist-store";
+import { addToWatchlist } from "../_lib/watchlist/watchlist-store";
 import { revalidatePath } from "next/cache";
 
 type Show = { id: number; name: string; image: { medium: string } | null };

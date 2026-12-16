@@ -1,6 +1,6 @@
 import Modal from "@/app/shows/Modal";
 import { Suspense } from "react";
-import { getWatchlist } from "@/app/shows/watchlist-store";
+import { getWatchlist } from "@/app/_lib/watchlist/watchlist-store";
 
 export default async function ShowModal({
   params,

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import NavLink from "./NavLInk";
+import NavLink from "./_components/NavLInk";
 import "./globals.css";
 import RandomButton from "./RandomButton";
 import { Suspense } from "react";

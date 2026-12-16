@@ -1,4 +1,4 @@
-import { getWatchlist } from "../watchlist-store";
+import { getWatchlist } from "../../_lib/watchlist/watchlist-store";
 import { Metadata } from "next";
 import { Suspense } from "react";
 

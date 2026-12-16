@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import NavLink from "../NavLInk";
+import NavLink from "../_components/NavLInk";
 import Search from "./Search";
 import { Metadata } from "next";
 
