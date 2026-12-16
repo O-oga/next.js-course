@@ -17,12 +17,12 @@ export default function ShowsLayout({
 }) {
 
   return (
-    <section >
-      <div className="flex flex-row justify-between items-center w-full">
+    <section>
+      <div className="mx-auto flex w-full max-w-5xl flex-col items-start justify-between gap-3 px-6 pt-8 sm:flex-row sm:items-center">
         <Suspense>
-          <nav className="flex gap-4 mb-4 text-lg font-bold justify-start mt-4 ml-10 duration-300 w-fit">
-            <NavLink href="/shows">All</NavLink>
-            <NavLink href="/shows/watchlist">Watchlist</NavLink>
+          <nav className="flex rounded-full border border-line bg-surface p-1">
+            <NavLink href="/shows" variant="pill">All</NavLink>
+            <NavLink href="/shows/watchlist" variant="pill">Watchlist</NavLink>
           </nav>
           <Search />
         </Suspense>

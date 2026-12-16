@@ -13,7 +13,7 @@ export default async function ShowModal({
     <Modal>
       <Suspense
         fallback={
-          <p className="py-8 text-center text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="py-8 text-center text-sm text-muted">
             Loading show…
           </p>
         }
@@ -35,16 +35,16 @@ async function ShowDetail({ params }: { params: Promise<{ id: string }> }) {
     console.log(show);
   return (
     <div className="pr-8">
-      <h2 className="text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+      <h2 className="text-2xl font-semibold tracking-tight text-foreground">
         {show.name}
       </h2>
       {show.summary ? (
         <div
-          className="mt-4 text-sm leading-6 text-zinc-600 dark:text-zinc-400 [&_b]:font-semibold [&_b]:text-zinc-950 dark:[&_b]:text-zinc-50 [&_p+p]:mt-3"
+          className="mt-4 text-sm leading-6 text-muted [&_b]:font-semibold [&_b]:text-foreground [&_p+p]:mt-3"
           dangerouslySetInnerHTML={{ __html: show.summary }}
         />
       ) : (
-        <p className="mt-4 text-sm text-zinc-500">No summary.</p>
+        <p className="mt-4 text-sm text-muted">No summary.</p>
       )}
     </div>
   );
@@ -58,13 +58,13 @@ async function OpenWatchlistModal({ params }: { params: Promise<{ id: string }> 
             watchlist.map((show: string) => (
               <li
                 key={show}
-                className="rounded-2xl border border-solid border-black/[.08] bg-white px-3 py-3 text-sm font-medium text-zinc-950 dark:border-white/[.145] dark:bg-black dark:text-zinc-50"
+                className="rounded-2xl border border-solid border-line bg-background px-3 py-3 text-sm font-medium text-foreground"
               >
                 {show}
               </li>
             ))
           ) : (
-            <li className="text-lg leading-8 text-zinc-600 dark:text-zinc-400">
+            <li className="text-lg leading-8 text-muted">
               No shows in watchlist
             </li>
           )}

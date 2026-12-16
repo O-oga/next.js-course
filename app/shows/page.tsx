@@ -16,17 +16,20 @@ export default async function ShowsPage(
 ) { 
 
   return (
-    <div className="flex flex-1 flex-col bg-zinc-50 font-sans dark:bg-black">
-      <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-10">
-        <h1 className="text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
+    <div className="flex flex-1 flex-col">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-6 pt-8 pb-14">
+        <p className="text-sm font-medium tracking-[0.18em] text-highlight uppercase">
+          Catalog
+        </p>
+        <h1 className="mt-2 text-4xl font-semibold tracking-tight text-foreground">
           Shows
         </h1>
-        <p className="mt-2 max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
+        <p className="mt-2 max-w-lg text-base leading-7 text-muted">
           Pick a show to see genres, premiere date, and rating.
         </p>
         <Suspense
           fallback={
-            <p className="mt-8 text-lg leading-8 text-zinc-600 dark:text-zinc-400">
+            <p className="mt-8 text-lg leading-8 text-muted">
               Loading shows…
             </p>
           }
@@ -53,32 +56,50 @@ async function ShowsList({ searchParams }: { searchParams: Promise<{ q: string }
     shows = ((await res.json()) as Show[]).slice(0, 24);
   }
 
-  return (    
-    <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
-      {shows.slice(0, 24).map((show) => (
-        <li key={show.id} className="flex flex-col rounded-2xl border border-solid border-black/[.08] overflow-hidden">
-          <Link
-            href={`/shows/${show.id}`}
-            className="flex h-full flex-col overflow-hidden  bg-white transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:bg-black dark:hover:bg-[#1a1a1a]"
-          >
-            {show.image ? (
-              <img
-                src={show.image.medium}
-                alt=""
-                className="aspect-[2/3] w-full object-cover"
-              />
-            ) : (
-              <div className="aspect-[2/3] w-full bg-zinc-100 dark:bg-zinc-900" />
-            )}
-            <span className="px-3 py-3 text-sm font-medium text-zinc-950 dark:text-zinc-50">
-              {show.name}
-            </span>
-          </Link>
-            <form action={addToWatchlistHandler.bind(null, show.name)}>
-              <button type="submit" className="w-full bg-gray-700 text-white p-2 hover:bg-gray-800 duration-300">Add to Watchlist</button>
-            </form>
-        </li>
-      ))}
-    </ul>  
+  const visible = shows.slice(0, 24);
+
+  return (
+    <div className="mt-8">
+      <p className="text-sm text-muted">
+        {q
+          ? `${visible.length} result${visible.length === 1 ? "" : "s"} for “${q}”`
+          : `${visible.length} shows`}
+      </p>
+      {visible.length === 0 ? (
+        <p className="mt-8 text-lg leading-8 text-muted">No shows found.</p>
+      ) : (
+        <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          {visible.map((show) => (
+            <li
+              key={show.id}
+              className="group relative overflow-hidden rounded-2xl border border-line bg-surface"
+            >
+              <Link href={`/shows/${show.id}`} className="block">
+                {show.image ? (
+                  <img
+                    src={show.image.medium}
+                    alt=""
+                    className="aspect-[2/3] w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+                  />
+                ) : (
+                  <div className="aspect-[2/3] w-full bg-background" />
+                )}
+                <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-[#141312]/85 via-[#141312]/35 to-transparent px-3 pt-14 pb-3 text-sm font-medium text-[#FFF3B0]">
+                  {show.name}
+                </span>
+              </Link>
+              <form action={addToWatchlistHandler.bind(null, show.name)} className="absolute top-2.5 right-2.5">
+                <button
+                  type="submit"
+                  className="rounded-full border border-line bg-surface/95 px-2.5 py-1 text-xs font-medium text-foreground shadow-sm transition-colors duration-300 hover:border-highlight hover:text-highlight"
+                >
+                  + Watchlist
+                </button>
+              </form>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }

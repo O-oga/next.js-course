@@ -1,26 +1,78 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root,
+[data-theme="light"] {
+  --background: #f3f1ed;
+  --surface: #faf9f7;
+  --foreground: #540b0e;
+  --muted: #335c67;
+  --accent: #e09f3e;
+  --accent-foreground: #540b0e;
+  --highlight: #9e2a2b;
+  --border: color-mix(in srgb, #335c67 16%, transparent);
+  --overlay: rgb(54 46 40 / 0.32);
+  --scrollbar-track: #e4e0d8;
+  --scrollbar-thumb: #b7b1a6;
+  --scrollbar-thumb-hover: #335c67;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --background: #141312;
+  --surface: #1c1b19;
+  --foreground: #fff3b0;
+  --muted: #b7d0d6;
+  --accent: #e09f3e;
+  --accent-foreground: #540b0e;
+  --highlight: #e08a86;
+  --border: color-mix(in srgb, #fff3b0 12%, transparent);
+  --overlay: rgb(22 12 12 / 0.46);
+  --scrollbar-track: #1e1c1a;
+  --scrollbar-thumb: #4a4641;
+  --scrollbar-thumb-hover: #b7d0d6;
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-highlight: var(--highlight);
+  --color-line: var(--border);
+  --color-overlay: var(--overlay);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  overflow-y: scroll;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+html::-webkit-scrollbar {
+  width: 12px;
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+html::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border: 3px solid var(--scrollbar-track);
+  border-radius: 999px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 }

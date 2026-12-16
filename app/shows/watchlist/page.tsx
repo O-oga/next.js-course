@@ -9,13 +9,13 @@ export const metadata: Metadata = {
 
 export default async function WatchlistPage() {
   return (
-    <div className="flex flex-1 flex-col bg-zinc-50 font-sans dark:bg-black">
-      <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-10">
-        <h1 className="text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
+    <div className="flex flex-1 flex-col">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-6 pt-6 pb-10">
+        <h1 className="text-3xl font-semibold leading-10 tracking-tight text-foreground">
           Watchlist
         </h1>
         <ul className="mt-8 flex flex-col gap-4">
-          <Suspense fallback={<p className="text-lg leading-8 text-zinc-600 dark:text-zinc-400">Loading watchlist...</p>}>
+          <Suspense fallback={<p className="text-lg leading-8 text-muted">Loading watchlist...</p>}>
             <WatchlistContent />
           </Suspense>
         </ul>
@@ -32,13 +32,13 @@ async function WatchlistContent() {
       watchlist.map((show: string) => (
         <li
           key={show}
-          className="rounded-2xl border border-solid border-black/[.08] bg-white px-3 py-3 text-sm font-medium text-zinc-950 dark:border-white/[.145] dark:bg-black dark:text-zinc-50"
+          className="rounded-2xl border border-solid border-line bg-surface px-3 py-3 text-sm font-medium text-foreground"
         >
           {show}
         </li>
       ))
     ) : (
-      <li className="text-lg leading-8 text-zinc-600 dark:text-zinc-400">
+      <li className="text-lg leading-8 text-muted">
         No shows in watchlist
       </li>
     ))

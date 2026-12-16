@@ -36,17 +36,17 @@ export default function ShowDetailPage({
   params: Promise<{ id: string }>;
 }) {
   return (
-    <div className="flex flex-1 flex-col bg-zinc-50 font-sans dark:bg-black">
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-6 py-10">
+    <div className="flex flex-1 flex-col">
+      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-6 pt-6 pb-10">
         <Link
           href="/shows"
-          className="inline-flex h-10 w-fit items-center rounded-full border border-solid border-black/[.08] px-4 text-sm font-medium text-black transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:text-zinc-50 dark:hover:bg-[#1a1a1a]"
+          className="inline-flex h-10 w-fit items-center rounded-full border border-solid border-line px-4 text-sm font-medium text-foreground transition-colors hover:bg-surface"
         >
           ← All shows
         </Link>
         <Suspense
           fallback={
-            <p className="text-lg leading-8 text-zinc-600 dark:text-zinc-400">
+            <p className="text-lg leading-8 text-muted">
               Loading show…
             </p>
           }
@@ -76,23 +76,23 @@ async function ShowDetail({
         <img
           src={show.image.medium}
           alt={show.name}
-          className="w-52 rounded-2xl border border-black/[.08] dark:border-white/[.145]"
+          className="w-52 rounded-2xl border border-line"
         />
       ) : null}
       <div className="flex flex-col gap-3">
-        <h1 className="text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
+        <h1 className="text-3xl font-semibold leading-10 tracking-tight text-foreground">
           {show.name}
         </h1>
-        <p className="font-mono text-sm text-zinc-500 dark:text-zinc-400 flex items-center gap-5">
+        <p className="flex items-center gap-5 font-mono text-sm text-muted">
           <span>
           #{show.id}  
           </span>
           <LikeButton />
         </p>
-        <p className="text-lg leading-8 text-zinc-600 dark:text-zinc-400">
+        <p className="text-lg leading-8 text-muted">
           {show.genres.join(", ") || "—"}
         </p>
-        <p className="text-lg leading-8 text-zinc-600 dark:text-zinc-400">
+        <p className="text-lg leading-8 text-muted">
           Premiered {show.premiered ?? "—"} · Rating {show.rating.average ?? "—"}
         </p>
       </div>

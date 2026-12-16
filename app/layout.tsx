@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import NavLink from "./_components/NavLInk";
+import SiteHeader from "./_components/SiteHeader";
+import ThemeScript from "./_components/ThemeScript";
 import "./globals.css";
-import RandomButton from "./RandomButton";
-import { Suspense } from "react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,21 +23,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-theme="light"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col font-sans">
-        <header className="border-b border-black/[.08] bg-white dark:border-white/[.145] dark:bg-black">
-          <div className="mx-auto flex start h-14 w-full max-w-5xl items-center px-6 gap-4">
-            <Suspense>
-              <NavLink
-                href="/shows"
-              >
-                📺 My TV Explorer
-              </NavLink>
-              <RandomButton />
-            </Suspense>
-          </div>
-        </header>
+      <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
+        <ThemeScript />
+        <SiteHeader />
         {children}
       </body>
     </html>

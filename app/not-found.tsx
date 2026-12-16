@@ -13,7 +13,7 @@ export default function NotFound() {
         />
       <h1 className="text-4xl font-bold">404</h1>
       <p className="text-lg">The page you are looking for does not exist</p>
-      <Link href="/" className="bg-gray-500 hover:bg-gray-600  text-white px-4 py-2 rounded-md duration-300 mt-4">Go back to home</Link>
+      <Link href="/" className="mt-4 rounded-full bg-accent px-4 py-2 text-accent-foreground duration-300 hover:bg-highlight hover:text-[#FFF3B0]">Go back to home</Link>
     </div>
   );
 }
