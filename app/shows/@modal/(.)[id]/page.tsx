@@ -1,6 +1,8 @@
 import Modal from "@/app/shows/Modal";
 import { Suspense } from "react";
 import { getWatchlist } from "@/app/_lib/watchlist/watchlist-store";
+import { auth } from "@/app/_lib/auth/server";
+import { redirect } from "next/navigation";
 
 export default async function ShowModal({
   params,
@@ -51,6 +53,11 @@ async function ShowDetail({ params }: { params: Promise<{ id: string }> }) {
 }
 
 async function OpenWatchlistModal({ params }: { params: Promise<{ id: string }> }) {
+  const { data: session } = await auth.getSession();
+  if (!session?.user) {
+    redirect("/auth/sign-in");
+  }
+
   const watchlist = await getWatchlist();
 
     return <div>

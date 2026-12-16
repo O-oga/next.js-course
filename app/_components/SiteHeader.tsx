@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import RandomButton from "../RandomButton";
 import NavLink from "./NavLInk";
 import ThemeToggle from "./ThemeToggle";
+import AuthStatus from "./AuthStatus";
 
 export default function SiteHeader() {
   return (
@@ -25,15 +26,9 @@ export default function SiteHeader() {
         <div className="flex items-center gap-2">
           <RandomButton />
           <ThemeToggle />
-          <button
-            type="button"
-            disabled
-            aria-disabled="true"
-            title="Coming soon"
-            className="rounded-full border border-line px-3.5 py-1.5 text-sm font-medium text-muted"
-          >
-            Sign in
-          </button>
+          <Suspense>
+            <AuthStatus />
+          </Suspense>
         </div>
       </div>
     </header>

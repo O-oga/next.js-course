@@ -2,13 +2,20 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { addToWatchlist } from "../_lib/watchlist/watchlist-store";
 import { revalidatePath } from "next/cache";
+import { auth } from "../_lib/auth/server";
+import { redirect } from "next/navigation";
 
 type Show = { id: number; name: string; image: { medium: string } | null };
 
 export const addToWatchlistHandler = async (showName: string) => {
   "use server";
+  const { data: session } = await auth.getSession();
+  if (!session?.user) {
+    redirect("/auth/sign-in");
+  }
   await addToWatchlist(showName);
   revalidatePath("/shows");
+  revalidatePath("/shows/watchlist");
 };
 
 export default async function ShowsPage(
