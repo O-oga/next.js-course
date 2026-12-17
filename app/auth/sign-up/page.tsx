@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { authClient } from "../../_lib/auth/client";
+import { signUp } from "../../_lib/auth/actions";
 
 const fieldClassName =
   "w-full rounded-full border border-solid border-line bg-background px-4 py-2.5 text-sm text-foreground duration-300 placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-accent";
@@ -21,13 +21,7 @@ export default function SignUpPage() {
         </p>
         <form
           className="mt-8 flex flex-col gap-4"
-          action={async (formData) => {
-            await authClient.signUp.email({
-              name: formData.get("name") as string,
-              email: formData.get("email") as string,
-              password: formData.get("password") as string,
-            });
-          }}
+          action={signUp}
         >
           <label className="flex flex-col gap-2 text-sm font-medium text-foreground">
             Name
