@@ -2,11 +2,20 @@
 
 import Link from "next/link";
 import { signUp } from "../../_lib/auth/actions";
+import { toast } from "sonner";
 
 const fieldClassName =
   "w-full rounded-full border border-solid border-line bg-background px-4 py-2.5 text-sm text-foreground duration-300 placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-accent";
 
 export default function SignUpPage() {
+  const handleSubmit = async (formData: FormData) => {
+    const result = await signUp(formData);
+    if (result?.error) {
+      toast.error(result.error, {
+        description: "Please try again.",
+      });
+    }
+  };
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 items-center px-6 py-12">
       <section className="mx-auto w-full max-w-md rounded-3xl border border-line bg-surface px-8 py-10">
@@ -21,7 +30,7 @@ export default function SignUpPage() {
         </p>
         <form
           className="mt-8 flex flex-col gap-4"
-          action={signUp}
+          action={handleSubmit}
         >
           <label className="flex flex-col gap-2 text-sm font-medium text-foreground">
             Name

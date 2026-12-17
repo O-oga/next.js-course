@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import SiteHeader from "./_components/SiteHeader";
 import ThemeScript from "./_components/ThemeScript";
 import "./globals.css";
+import { Toaster } from "sonner";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ThemeScript />
         <SiteHeader />
         {children}
+        <Toaster position="bottom-right" richColors/>
       </body>
     </html>
   );

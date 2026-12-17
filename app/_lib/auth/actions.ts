@@ -10,8 +10,7 @@ export async function signIn(formData: FormData) {
   });
 
   if (error){
-    console.error(`Sign in failed: ${error.message}`);
-    throw new Error(error.message);
+    return { error: error.message };
   };
 
   redirect("/");
@@ -25,8 +24,7 @@ export async function signUp(formData: FormData) {
   });
 
   if (error){
-    console.error(`Sign up failed: ${error.message}`);
-    throw new Error(error.message);
+    return { error: error.message };
   }
 
   redirect("/");
