@@ -22,7 +22,7 @@ export default function ShowsLayout({
         <Suspense>
           <nav className="flex rounded-full border border-line bg-surface p-1">
             <NavLink href="/shows" variant="pill">All</NavLink>
-            <NavLink href="/shows/watchlist" variant="pill">Watchlist</NavLink>
+            {/* <NavLink href="/shows/watchlist" variant="pill">Watchlist</NavLink> */}
           </nav>
           <Search />
         </Suspense>

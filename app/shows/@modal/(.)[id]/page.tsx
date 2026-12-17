@@ -29,9 +29,9 @@ export default async function ShowModal({
 
 async function ShowDetail({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
-    if(id === "watchlist") {
-        return <OpenWatchlistModal params={params} />
-    }
+    // if(id === "watchlist") {
+    //     return <OpenWatchlistModal params={params} />
+    // }
     const res = await fetch(`https://api.tvmaze.com/shows/${id}`);
     const show = await res.json();
     console.log(show);
@@ -52,28 +52,28 @@ async function ShowDetail({ params }: { params: Promise<{ id: string }> }) {
   );
 }
 
-async function OpenWatchlistModal({ params }: { params: Promise<{ id: string }> }) {
-  const { data: session } = await auth.getSession();
-  if (!session?.user) {
-    redirect("/auth/sign-in");
-  }
+// async function OpenWatchlistModal({ params }: { params: Promise<{ id: string }> }) {
+//   const { data: session } = await auth.getSession();
+//   if (!session?.user) {
+//     redirect("/auth/sign-in");
+//   }
 
-  const watchlist = await getWatchlist();
+//   const watchlist = await getWatchlist();
 
-    return <div>
-        {watchlist.length ? (
-            watchlist.map((show: string) => (
-              <li
-                key={show}
-                className="rounded-2xl border border-solid border-line bg-background px-3 py-3 text-sm font-medium text-foreground"
-              >
-                {show}
-              </li>
-            ))
-          ) : (
-            <li className="text-lg leading-8 text-muted">
-              No shows in watchlist
-            </li>
-          )}
-    </div>;
-}
+//     return <div>
+//         {watchlist.length ? (
+//             watchlist.map((show: string) => (
+//               <li
+//                 key={show}
+//                 className="rounded-2xl border border-solid border-line bg-background px-3 py-3 text-sm font-medium text-foreground"
+//               >
+//                 {show}
+//               </li>
+//             ))
+//           ) : (
+//             <li className="text-lg leading-8 text-muted">
+//               No shows in watchlist
+//             </li>
+//           )}
+//     </div>;
+// }

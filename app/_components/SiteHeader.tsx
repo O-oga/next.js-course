@@ -20,6 +20,7 @@ export default function SiteHeader() {
             <nav className="flex items-center gap-4">
               <NavLink href="/">Home</NavLink>
               <NavLink href="/shows">Shows</NavLink>
+              <NavLink href="/watchlist">Watchlist</NavLink>
             </nav>
           </Suspense>
         </div>

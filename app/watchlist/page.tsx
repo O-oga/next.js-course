@@ -1,7 +1,7 @@
-import { getWatchlist } from "../../_lib/watchlist/watchlist-store";
+import { getWatchlist } from "../_lib/watchlist/watchlist-store";
 import { Metadata } from "next";
 import { Suspense } from "react";
-import { auth } from "../../_lib/auth/server";
+import { auth } from "../_lib/auth/server";
 import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
@@ -27,12 +27,6 @@ export default async function WatchlistPage() {
 }
 
 async function WatchlistContent() {
-  const { data: session } = await auth.getSession();
-
-  if (!session?.user) {
-    redirect("/auth/sign-in");
-  }
-  
   const watchlist = await getWatchlist();
 
   return (
